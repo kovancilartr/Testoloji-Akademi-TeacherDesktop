@@ -1,0 +1,69 @@
+{
+    "name": "testmaker-teacher-desktop",
+    "version": "1.0.0",
+    "description": "TestMaker Öğretmen Masaüstü Uygulaması",
+    "main": "main.js",
+    "homepage": "https://testmaker.kovancilar.com.tr",
+    "scripts": {
+        "start": "electron .",
+        "dev": "electron . --dev",
+        "build:all": "electron-builder -mwl",
+        "build:mac": "electron-builder --mac",
+        "build:win": "electron-builder --win",
+        "build:linux": "electron-builder --linux",
+        "pack": "electron-builder"
+    },
+    "author": {
+        "name": "Yalçın Kovancılar",
+        "email": "iletisim@kovancilar.com.tr"
+    },
+    "license": "ISC",
+    "devDependencies": {
+        "electron": "^31.0.0",
+        "electron-builder": "^24.13.3"
+    },
+    "dependencies": {
+        "electron-serve": "^1.3.0",
+        "electron-store": "^8.1.0"
+    },
+    "build": {
+        "appId": "com.testmaker.teacher",
+        "productName": "TestMaker-Teacher",
+        "icon": "assets/icon.png",
+        "files": [
+            "main.js",
+            "preload.js",
+            "assets/**/*"
+        ],
+        "mac": {
+            "category": "public.app-category.education",
+            "target": [
+                "dmg"
+            ],
+            "identity": "-",
+            "hardenedRuntime": false,
+            "gatekeeperAssess": false
+        },
+        "win": {
+            "target": [
+                "nsis"
+            ]
+        },
+        "linux": {
+            "target": [
+                "AppImage",
+                "deb"
+            ],
+            "category": "Education",
+            "maintainer": "Yalçın Kovancılar <iletisim@kovancilar.com.tr>"
+        },
+        "nsis": {
+            "oneClick": false,
+            "allowToChangeInstallationDirectory": true,
+            "createDesktopShortcut": true
+        },
+        "dmg": {
+            "sign": false
+        }
+    }
+}
